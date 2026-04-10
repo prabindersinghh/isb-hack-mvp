@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "fraud-detection-mvp/frontend/**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "^/$",
+      "dest": "/fraud-detection-mvp/frontend/index.html"
+    },
+    {
+      "src": "^/(.*)$",
+      "dest": "/fraud-detection-mvp/frontend/$1"
+    }
+  ],
+  "cleanUrls": true
+}

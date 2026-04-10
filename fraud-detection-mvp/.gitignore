@@ -1,0 +1,28 @@
+# Python
+*.pyc
+__pycache__/
+backend/__pycache__/
+backend/.venv/
+.venv/
+
+# SQLite
+*.db
+fraud_detection.db
+
+# Blockchain ledger
+blockchain_ledger.json
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/

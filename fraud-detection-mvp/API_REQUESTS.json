@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Fraud Detection API",
+    "version": "1.0.0",
+    "description": "IMEI Blockchain + ML Fraud Detection MVP"
+  },
+  "requests": [
+    {
+      "name": "Health Check",
+      "method": "GET",
+      "url": "{{base_url}}/health",
+      "description": "Check if API is running"
+    },
+    {
+      "name": "Register Device",
+      "method": "POST",
+      "url": "{{base_url}}/api/device/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "customer_id": "CUST001",
+        "imei": "123456789012345",
+        "email": "user@example.com",
+        "phone": "+1 (555) 123-4567",
+        "device_name": "iPhone 15 Pro"
+      }
+    },
+    {
+      "name": "List Devices",
+      "method": "GET",
+      "url": "{{base_url}}/api/device/list/CUST001",
+      "description": "List all devices for a customer"
+    },
+    {
+      "name": "Check Transaction (APPROVE)",
+      "method": "POST",
+      "url": "{{base_url}}/api/transaction/check",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "customer_id": "CUST001",
+        "device_hash": "PASTE_DEVICE_HASH_HERE",
+        "amount": 5000,
+        "screen_share": false,
+        "call_count": 2
+      },
+      "expectedResponse": {
+        "decision": "APPROVE",
+        "reason": "LOW_RISK",
+        "risk_score": 0
+      }
+    },
+    {
+      "name": "Check Transaction (BLOCK - Hash Mismatch)",
+      "method": "POST",
+      "url": "{{base_url}}/api/transaction/check",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "customer_id": "CUST001",
+        "device_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "amount": 5000,
+        "screen_share": false,
+        "call_count": 0
+      },
+      "expectedResponse": {
+        "decision": "BLOCK",
+        "reason": "HASH_MISMATCH",
+        "risk_score": 400
+      }
+    },
+    {
+      "name": "Check Transaction (BLOCK - Screen Share)",
+      "method": "POST",
+      "url": "{{base_url}}/api/transaction/check",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "customer_id": "CUST001",
+        "device_hash": "PASTE_DEVICE_HASH_HERE",
+        "amount": 5000,
+        "screen_share": true,
+        "call_count": 0
+      },
+      "expectedResponse": {
+        "decision": "BLOCK",
+        "reason": "SCREEN_SHARE_DETECTED",
+        "risk_score": 350
+      }
+    },
+    {
+      "name": "Check Transaction (STEP_UP - Call Volume)",
+      "method": "POST",
+      "url": "{{base_url}}/api/transaction/check",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "customer_id": "CUST001",
+        "device_hash": "PASTE_DEVICE_HASH_HERE",
+        "amount": 5000,
+        "screen_share": false,
+        "call_count": 10
+      },
+      "expectedResponse": {
+        "decision": "STEP_UP",
+        "reason": "ABNORMAL_CALL_VOLUME",
+        "risk_score": 200
+      }
+    },
+    {
+      "name": "Check Transaction (STEP_UP - High Amount)",
+      "method": "POST",
+      "url": "{{base_url}}/api/transaction/check",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "customer_id": "CUST001",
+        "device_hash": "PASTE_DEVICE_HASH_HERE",
+        "amount": 15000,
+        "screen_share": false,
+        "call_count": 0
+      },
+      "expectedResponse": {
+        "decision": "STEP_UP",
+        "reason": "MEDIUM_RISK_SCORE",
+        "risk_score": 200
+      }
+    },
+    {
+      "name": "Transaction History",
+      "method": "GET",
+      "url": "{{base_url}}/api/transaction/history/CUST001",
+      "description": "Get all transactions for customer"
+    },
+    {
+      "name": "Blockchain Ledger (Full)",
+      "method": "GET",
+      "url": "{{base_url}}/api/blockchain/ledger",
+      "description": "Get immutable blockchain ledger"
+    },
+    {
+      "name": "Blockchain History (Device)",
+      "method": "GET",
+      "url": "{{base_url}}/api/blockchain/history/PASTE_DEVICE_HASH_HERE",
+      "description": "Get all blockchain entries for a device"
+    }
+  ],
+  "variables": {
+    "base_url": "http://localhost:8000"
+  }
+}
